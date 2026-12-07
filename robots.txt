@@ -1,86 +1,303 @@
-# robots.txt for NextGenIT
-# https://nextgenit-global.github.io/
-# Generated for Google Search Console verified property
+# ═══════════════════════════════════════════════════════════════
+#   robots.txt — SujitTech
+#   Laptop & Desktop Repair Specialists — Kathmandu Valley
+#   Website: https://sujittech-global.github.io/
+# ═══════════════════════════════════════════════════════════════
 
-# Allow all search engines to crawl the entire site
+# ── ALL STANDARD SEARCH ENGINES ──
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /cgi-bin/
+Disallow: /*.json$
+Disallow: /*.xml$
+Disallow: /*?*sessionid=
+Disallow: /*?*utm_
+Disallow: /*?*fbclid=
+Disallow: /*?*gclid=
 
-# Specify the sitemap location (create this file for best SEO results)
-Sitemap: https://nextgenit-global.github.io/sitemap.xml
+# ── SITEMAP ──
+Sitemap: https://sujittech-global.github.io/sitemap.xml
 
-# Host directive for GitHub Pages
-Host: nextgenit-global.github.io
-
-# Polite crawling - be respectful to server resources
-Crawl-delay: 1
-
-# Optimize for Googlebot (primary search engine)
+# ── GOOGLE ──
 User-agent: Googlebot
 Allow: /
-Crawl-delay: 0.5
+Crawl-delay: 1
 
-# Optimize for Bingbot
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-Mobile
+Allow: /
+
+User-agent: Googlebot-News
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+# ── BING / MICROSOFT ──
 User-agent: Bingbot
 Allow: /
 Crawl-delay: 1
 
-# Handle social media bots (they often scrape JavaScript content)
-User-agent: Twitterbot
+User-agent: msnbot
 Allow: /
 
+User-agent: msnbot-media
+Allow: /
+
+User-agent: BingPreview
+Allow: /
+
+# ── YAHOO ──
+User-agent: Slurp
+Allow: /
+Crawl-delay: 1
+
+# ── YANDEX ──
+User-agent: YandexBot
+Allow: /
+Crawl-delay: 1
+
+# ── DUCKDUCKGO ──
+User-agent: DuckDuckBot
+Allow: /
+
+# ── BAIDU (China) ──
+User-agent: Baiduspider
+Allow: /
+
+# ── NAVER (Korea) ──
+User-agent: Yeti
+Allow: /
+
+# ── SEZNAM (Czech) ──
+User-agent: SeznamBot
+Allow: /
+
+# ── FACEBOOK / META ──
 User-agent: facebookexternalhit
 Allow: /
 
+User-agent: Facebot
+Allow: /
+
+# ── TWITTER / X ──
+User-agent: Twitterbot
+Allow: /
+
+# ── LINKEDIN ──
 User-agent: LinkedInBot
 Allow: /
 
-# Block access to these paths (protect sensitive areas)
-Disallow: /cdn-cgi/
-Disallow: /wp-admin/
-Disallow: /cgi-bin/
-Disallow: /tmp/
-Disallow: /temp/
-Disallow: /backup/
-Disallow: /logs/
+# ── PINTEREST ──
+User-agent: Pinterestbot
+Allow: /
 
-# Block asset directories (images, CSS, JS are handled via page content)
-Disallow: /*.css$
-Disallow: /*.js$
-Disallow: /*.jpg$
-Disallow: /*.jpeg$
-Disallow: /*.png$
-Disallow: /*.gif$
-Disallow: /*.svg$
-Disallow: /*.webp$
+# ── WHATSAPP / TELEGRAM ──
+User-agent: WhatsApp
+Allow: /
 
-# Block version control and config files
-Disallow: /.git/
-Disallow: /.env
-Disallow: /config/
-Disallow: /includes/
+User-agent: TelegramBot
+Allow: /
 
-# Prevent crawling of popup/modal content pages
-Disallow: /#content-page$
-Disallow: /*#dynamic-content$
+# ── SLACK / DISCORD ──
+User-agent: Slackbot
+Allow: /
 
-# Block form submission endpoints from being indexed
-Disallow: /web3forms/
-Disallow: /api/submit-form
-Disallow: /save-comment
+User-agent: Discordbot
+Allow: /
 
-# Control aggressive archive bots
-User-agent: SemrushBot
-Crawl-delay: 5
+# ── AI CRAWLERS — ALLOW (helps AI SEO visibility) ──
+User-agent: GPTBot
+Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# ── SEO / ANALYTICS TOOLS ──
 User-agent: AhrefsBot
-Crawl-delay: 10
+Allow: /
+Crawl-delay: 2
+
+User-agent: SemrushBot
+Allow: /
+Crawl-delay: 2
 
 User-agent: MJ12bot
-Crawl-delay: 10
+Allow: /
+Crawl-delay: 2
 
 User-agent: DotBot
-Crawl-delay: 5
+Allow: /
 
-User-agent: Baiduspider
-Crawl-delay: 2
+User-agent: Screaming Frog SEO Spider
+Allow: /
+
+User-agent: Sitebulb
+Allow: /
+
+# ── ARCHIVE.ORG ──
+User-agent: ia_archiver
+Allow: /
+
+# ── BAD BOTS — BLOCK ──
+User-agent: AhrefsBot
+Disallow: /*?*utm_
+Disallow: /*?*sessionid=
+
+User-agent: SemrushBot
+Disallow: /*?*utm_
+Disallow: /*?*sessionid=
+
+User-agent: MJ12bot
+Disallow: /*?*utm_
+
+# ── SCRAPERS & SPAM BOTS ──
+User-agent: Bytespider
+Disallow: /admin/
+Disallow: /private/
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: AspiegelBot
+Disallow: /
+
+User-agent: ZarazBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: MauiBot
+Disallow: /
+
+User-agent: MegaIndex
+Disallow: /
+
+User-agent: Nutch
+Disallow: /
+
+User-agent: HTTrack
+Disallow: /
+
+User-agent: WebCopier
+Disallow: /
+
+User-agent: WebZIP
+Disallow: /
+
+User-agent: SiteSnagger
+Disallow: /
+
+User-agent: Teleport
+Disallow: /
+
+User-agent: GetRight
+Disallow: /
+
+User-agent: FlashGet
+Disallow: /
+
+User-agent: Wget
+Disallow: /
+
+User-agent: curl
+Disallow: /
+
+User-agent: libwww-perl
+Disallow: /
+
+User-agent: python-requests
+Disallow: /
+
+User-agent: Go-http-client
+Disallow: /
+
+User-agent: Java
+Disallow: /
+
+User-agent: Scrapy
+Disallow: /
+
+User-agent: ltx71
+Disallow: /
+
+User-agent: spbot
+Disallow: /
+
+User-agent: rogerbot
+Disallow: /
+
+# ── SECURITY SCANNERS ──
+User-agent: Nikto
+Disallow: /
+
+User-agent: sqlmap
+Disallow: /
+
+User-agent: Nessus
+Disallow: /
+
+User-agent: OpenVAS
+Disallow: /
+
+User-agent: masscan
+Disallow: /
+
+User-agent: ZGrab
+Disallow: /
+
+# ── END OF FILE ──
