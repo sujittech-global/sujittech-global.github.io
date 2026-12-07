@@ -54,6 +54,44 @@
             overflow-x: hidden;
         }
 
+        /* ── FLOATING SOCIAL SIDEBAR ── */
+        .social-sidebar {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 900;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-radius: 0 12px 12px 0;
+            padding: 10px 8px;
+            box-shadow: 2px 4px 20px rgba(4, 23, 56, 0.08);
+            border: 1px solid var(--border);
+            border-left: none;
+        }
+
+        .social-sidebar a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.2s var(--transition);
+        }
+
+        .social-sidebar a:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: scale(1.08);
+        }
+
         /* ── SECTION BACKGROUNDS ── */
         .bg-soft {
             background: var(--bg-soft);
@@ -82,7 +120,7 @@
             width: 92%;
             max-width: 1240px;
             margin: 0 auto;
-            padding: 44px 0; /* reduced from 80px */
+            padding: 44px 0;
         }
 
         .section-title {
@@ -103,7 +141,7 @@
         .section-sub {
             text-align: center;
             max-width: 720px;
-            margin: 0 auto 28px; /* reduced from 50px */
+            margin: 0 auto 28px;
             font-size: clamp(0.95rem, 1.6vw, 1.08rem);
             color: var(--text-muted);
             font-weight: 400;
@@ -330,6 +368,33 @@
             text-align: center;
         }
 
+        .mobile-social {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .mobile-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--accent-glow);
+            color: var(--accent);
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .mobile-social a:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
         /* ── HERO ── */
         .hero {
             position: relative;
@@ -361,7 +426,7 @@
         }
 
         .hero .container {
-            padding: 48px 0 40px; /* reduced from 90px/70px */
+            padding: 48px 0 40px;
             position: relative;
             z-index: 2;
             text-align: center;
@@ -378,7 +443,7 @@
             text-transform: uppercase;
             padding: 8px 22px;
             border-radius: 30px;
-            margin-bottom: 18px; /* reduced from 24px */
+            margin-bottom: 18px;
             border: 1px solid rgba(6, 157, 178, 0.25);
             box-shadow: 0 4px 12px rgba(6, 157, 178, 0.08);
         }
@@ -391,7 +456,7 @@
             letter-spacing: -0.03em;
             color: var(--primary);
             max-width: 900px;
-            margin: 0 auto 18px; /* reduced from 22px */
+            margin: 0 auto 18px;
         }
 
         .hero h1 .accent {
@@ -403,7 +468,7 @@
             font-size: clamp(1rem, 1.8vw, 1.15rem);
             color: var(--text-muted);
             max-width: 780px;
-            margin: 0 auto 24px; /* reduced from 34px */
+            margin: 0 auto 24px;
             font-weight: 400;
             line-height: 1.8;
         }
@@ -413,7 +478,7 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 10px 22px;
-            margin-top: 14px; /* reduced from 20px */
+            margin-top: 14px;
             font-family: var(--font-body);
             font-size: 0.88rem;
             font-weight: 500;
@@ -430,7 +495,7 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 20px;
-            margin-top: 32px; /* reduced from 56px */
+            margin-top: 32px;
             text-align: center;
         }
 
@@ -477,7 +542,7 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 26px;
-            margin-top: 10px; /* reduced from 20px */
+            margin-top: 10px;
         }
 
         .level-card {
@@ -573,7 +638,7 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 26px;
-            margin-top: 10px; /* reduced from 20px */
+            margin-top: 10px;
         }
 
         .service-card {
@@ -621,7 +686,7 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 20px;
-            margin-top: 10px; /* reduced from 20px */
+            margin-top: 10px;
         }
 
         .workflow-step {
@@ -676,7 +741,7 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 24px;
-            margin-top: 10px; /* reduced from 20px */
+            margin-top: 10px;
         }
 
         .value-card {
@@ -866,7 +931,7 @@
             overflow: hidden;
             border: 1px solid var(--border);
             box-shadow: var(--shadow-md);
-            margin-top: 10px; /* reduced from 20px */
+            margin-top: 10px;
         }
 
         .map-wrapper iframe {
@@ -964,6 +1029,36 @@
             text-decoration: underline;
         }
 
+        /* ── FOOTER SOCIAL ICONS ── */
+        .footer-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #a3b8cc;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.25s var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(6, 157, 178, 0.3);
+        }
+
         .footer-bottom {
             text-align: center;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -1024,7 +1119,7 @@
 
         /* ── RESPONSIVE ── */
         @media (max-width: 1024px) {
-            .container { padding: 34px 0; } /* reduced from 60px */
+            .container { padding: 34px 0; }
             .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 16px; }
             .levels-grid, .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 20px; }
             .workflow-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1034,10 +1129,11 @@
             header > .btn { display: none; }
             .hamburger { display: flex; }
             .mobile-overlay, .mobile-panel { display: block; }
+            .social-sidebar { display: none; }
         }
 
         @media (max-width: 768px) {
-            .container { padding: 28px 0; width: 94%; } /* reduced from 46px */
+            .container { padding: 28px 0; width: 94%; }
             .levels-grid, .grid-3 { grid-template-columns: 1fr; gap: 16px; }
             .hero-stats { grid-template-columns: 1fr; gap: 14px; }
             .workflow-grid { grid-template-columns: 1fr; }
@@ -1047,9 +1143,10 @@
             .contact-wrapper { padding: 32px 20px; }
             .section-title { font-size: clamp(1.5rem, 6vw, 2rem); }
             .hero h1 { font-size: clamp(1.7rem, 7vw, 2.6rem); }
-            .hero .container { padding: 36px 0 28px; } /* reduced */
+            .hero .container { padding: 36px 0 28px; }
             .logo-text { font-size: 1.3rem; }
             .hero-stat { padding: 24px 18px; }
+            .footer-social { justify-content: center; }
         }
 
         @media (max-width: 480px) {
@@ -1059,6 +1156,7 @@
             .hero .btn { width: auto; }
             .level-card, .service-card, .workflow-step, .value-card { padding: 24px 18px; }
             .contact-wrapper { padding: 26px 16px; }
+            .footer-social a { width: 36px; height: 36px; font-size: 0.9rem; }
         }
     </style>
 </head>
@@ -1067,6 +1165,25 @@
     <!-- LOADER -->
     <div id="loader">
         <div class="spinner"></div>
+    </div>
+
+    <!-- FLOATING SOCIAL SIDEBAR (desktop only) -->
+    <div class="social-sidebar">
+        <a href="https://www.facebook.com/profile.php?id=61593786960137" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://sujittech-global.github.io/" target="_blank" rel="noopener" title="Website" aria-label="Website">
+            <i class="fas fa-globe"></i>
+        </a>
+        <a href="https://www.youtube.com/@sujittech2020" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
+            <i class="fab fa-youtube"></i>
+        </a>
+        <a href="https://www.tiktok.com/@sujittech2053" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">
+            <i class="fab fa-tiktok"></i>
+        </a>
+        <a href="https://www.instagram.com/sujittech2026/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
     </div>
 
     <!-- MOBILE OVERLAY -->
@@ -1082,6 +1199,13 @@
         <a href="#contact">Book a Repair</a>
         <div class="mobile-cta">
             <a href="#contact" class="btn">Book a Repair</a>
+        </div>
+        <div class="mobile-social">
+            <a href="https://www.facebook.com/profile.php?id=61593786960137" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://sujittech-global.github.io/" target="_blank" rel="noopener" aria-label="Website"><i class="fas fa-globe"></i></a>
+            <a href="https://www.youtube.com/@sujittech2020" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.tiktok.com/@sujittech2053" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.instagram.com/sujittech2026/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         </div>
     </div>
 
@@ -1473,6 +1597,25 @@
                     <p style="font-weight:500;color:#fff;margin-bottom:4px;font-family:var(--font-display);">Expert Care. Reliable Repair.</p>
                     <p>Kathmandu • Lalitpur • Bhaktapur • Kirtipur</p>
                     <p style="margin-top:10px;"><a href="mailto:contact@sujittech.com" class="footer-email">contact@sujittech.com</a></p>
+
+                    <!-- Footer Social Icons -->
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/profile.php?id=61593786960137" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://sujittech-global.github.io/" target="_blank" rel="noopener" title="Website" aria-label="Website">
+                            <i class="fas fa-globe"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@sujittech2020" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@sujittech2053" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://www.instagram.com/sujittech2026/" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
                 </div>
                 <div class="footer-col">
                     <h4>Our Services</h4>
