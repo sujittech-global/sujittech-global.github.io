@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SujitTech — Laptop & Desktop Repair | Kathmandu ,Lalitpur ,Bhaktapur and Kirtipur</title>
+    <title>SujitTech — Premium Laptop & Desktop Repair | Kathmandu Valley</title>
     <meta name="description" content="SujitTech is Kathmandu Valley's premier laptop and desktop repair specialists. Normal to chip-level motherboard repair with honest diagnosis, transparent pricing, and expert care." />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
     <style>
         /* ── DESIGN SYSTEM ── */
         :root {
-            /* Brand colors derived from your original logo */
+            /* Brand colors */
             --navy: #0A1C3A;
             --navy-mid: #0F2444;
             --navy-light: #1A3154;
@@ -62,6 +62,10 @@
             /* Transitions */
             --ease: cubic-bezier(0.4, 0, 0.2, 1);
             --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+            /* LOGO SIZE — change these two numbers to resize your logo */
+            --logo-height-header: 40px;
+            --logo-height-footer: 44px;
         }
 
         /* ── RESET ── */
@@ -256,16 +260,14 @@
 
         .brand:hover { opacity: 0.85; }
 
-        .brand-mark {
-            font-family: var(--font-sans);
-            font-size: 1.5rem;
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            line-height: 1;
+        /* ── LOGO IMAGE (header) ── */
+        .brand-logo {
+            display: block;
+            height: var(--logo-height-header);
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
         }
-
-        .brand-mark .sujit { color: var(--navy); }
-        .brand-mark .tech { color: var(--cyan); margin-left: 2px; }
 
         .brand-divider {
             width: 1px;
@@ -1210,13 +1212,15 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .footer-brand .brand-mark {
-            font-size: 1.75rem;
-            display: inline-block;
+        /* ── LOGO IMAGE (footer) ── */
+        .footer-logo {
+            display: block;
+            height: var(--logo-height-footer);
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
             margin-bottom: var(--space-sm);
         }
-
-        .footer-brand .brand-mark .sujit { color: var(--white); }
 
         .footer-brand p {
             font-size: 0.875rem;
@@ -1398,7 +1402,9 @@
     <header class="site-header" id="siteHeader">
         <div class="header-inner">
             <a href="#" class="brand">
-                <span class="brand-mark"><span class="sujit">Sujit</span><span class="tech">Tech</span></span>
+                <!-- ▼▼ HEADER LOGO: replace "logo.png" with your image file name or full URL (png/jpg) ▼▼ -->
+                <img src="sujittechlogo.png" alt="SujitTech Logo" class="brand-logo" />
+                <!-- ▲▲ END HEADER LOGO ▲▲ -->
                 <span class="brand-divider"></span>
                 <span class="brand-tagline">Laptop &amp; Desktop<br>Repair Specialists</span>
             </a>
@@ -1856,7 +1862,9 @@
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
-                    <span class="brand-mark"><span class="sujit">Sujit</span><span class="tech">Tech</span></span>
+                    <!-- ▼▼ FOOTER LOGO: replace "logo.png" with your image (use a light/white version for the dark navy background) ▼▼ -->
+                    <img src="sujittechfooterlogo.png" alt="SujitTech Logo" class="footer-logo" />
+                    <!-- ▲▲ END FOOTER LOGO ▲▲ -->
                     <p>Kathmandu Valley's premier laptop and desktop repair specialists. Normal to chip-level motherboard repair with honest diagnosis, transparent pricing, and expert care.</p>
                     <div class="footer-social">
                         <a href="https://www.facebook.com/profile.php?id=61593786960137" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
