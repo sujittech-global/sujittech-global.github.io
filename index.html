@@ -815,7 +815,7 @@
             color: var(--text-tertiary);
         }
 
-        /* ── PRICING (MODERN FUTURISTIC) ── */
+        /* ── PRICING (COMPACT ACCORDION) ── */
         .pricing {
             background: var(--navy);
             position: relative;
@@ -842,63 +842,65 @@
         .pricing .section-header h2 em { color: var(--cyan-bright); }
         .pricing .section-header p { color: rgba(255, 255, 255, 0.65); }
 
-        /* Category tabs */
-        .pricing-tabs {
+        /* Pricing Controls Bar */
+        .pricing-controls {
             display: flex;
             flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
             justify-content: center;
-            gap: 10px;
             margin-bottom: var(--space-lg);
         }
 
-        .pricing-tab {
-            padding: 12px 22px;
+        .pricing-cats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .pricing-cat {
+            padding: 9px 16px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 100px;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: 600;
             letter-spacing: 0.3px;
             color: rgba(255, 255, 255, 0.65);
             cursor: pointer;
-            transition: all 0.25s var(--ease);
+            transition: all 0.2s var(--ease);
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
         }
 
-        .pricing-tab i {
-            font-size: 0.8rem;
-            opacity: 0.8;
-        }
+        .pricing-cat i { font-size: 0.72rem; opacity: 0.8; }
 
-        .pricing-tab:hover {
+        .pricing-cat:hover {
             background: rgba(255, 255, 255, 0.1);
             color: var(--white);
             border-color: rgba(255, 255, 255, 0.2);
         }
 
-        .pricing-tab.active {
+        .pricing-cat.active {
             background: var(--cyan);
             border-color: var(--cyan);
             color: var(--white);
-            box-shadow: 0 8px 24px rgba(0, 161, 181, 0.3);
+            box-shadow: 0 6px 20px rgba(0, 161, 181, 0.3);
         }
 
-        .pricing-tab.active i { opacity: 1; }
-
-        /* Search bar */
         .pricing-search-wrap {
-            max-width: 480px;
-            margin: 0 auto var(--space-lg);
             position: relative;
+            flex: 0 1 260px;
+            min-width: 200px;
         }
 
         .pricing-search {
             width: 100%;
-            padding: 14px 20px 14px 48px;
+            padding: 11px 16px 11px 40px;
             font-family: var(--font-sans);
-            font-size: 0.9rem;
+            font-size: 0.82rem;
             color: var(--white);
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.12);
@@ -906,9 +908,7 @@
             transition: all 0.2s;
         }
 
-        .pricing-search::placeholder {
-            color: rgba(255, 255, 255, 0.4);
-        }
+        .pricing-search::placeholder { color: rgba(255, 255, 255, 0.4); }
 
         .pricing-search:focus {
             outline: none;
@@ -919,139 +919,163 @@
 
         .pricing-search-wrap > i {
             position: absolute;
-            left: 20px;
+            left: 16px;
             top: 50%;
             transform: translateY(-50%);
             color: rgba(255, 255, 255, 0.4);
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             pointer-events: none;
         }
 
-        /* Pricing grid */
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: var(--space-md);
+        /* Accordion */
+        .pricing-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
-        .pricing-card {
+        .p-acc-item {
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: var(--radius-lg);
-            padding: var(--space-lg);
-            position: relative;
+            border-radius: var(--radius-md);
             overflow: hidden;
-            transition: all 0.35s var(--ease-out);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            transition: border-color 0.3s, background 0.3s;
         }
 
-        .pricing-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--cyan), transparent);
-            opacity: 0;
-            transition: opacity 0.35s;
+        .p-acc-item:hover {
+            border-color: rgba(0, 161, 181, 0.3);
         }
 
-        .pricing-card:hover {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(0, 161, 181, 0.35);
-            transform: translateY(-4px);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        .p-acc-item.open {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 161, 181, 0.4);
         }
 
-        .pricing-card:hover::before {
-            opacity: 1;
-        }
-
-        .pricing-card-head {
+        .p-acc-head {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: var(--space-md);
-            padding-bottom: var(--space-sm);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            gap: 14px;
+            padding: 16px 20px;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
         }
 
-        .pricing-card-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
+        .p-acc-head:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .p-acc-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
             background: rgba(0, 161, 181, 0.15);
             border: 1px solid rgba(0, 161, 181, 0.25);
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--cyan-bright);
-            font-size: 1rem;
+            font-size: 0.9rem;
             flex-shrink: 0;
         }
 
-        .pricing-card-head h3 {
+        .p-acc-title {
             font-family: var(--font-display);
-            font-size: 1.05rem;
+            font-size: 0.95rem;
             font-weight: 600;
             color: var(--white);
             letter-spacing: -0.01em;
             margin: 0;
         }
 
-        .pricing-card-head .pricing-badge {
-            margin-left: auto;
-            font-size: 0.62rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--cyan-bright);
-            background: rgba(0, 161, 181, 0.12);
-            padding: 4px 8px;
+        .p-acc-count {
+            margin-left: 8px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.06);
+            padding: 3px 8px;
             border-radius: 100px;
+        }
+
+        .p-acc-meta {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .p-acc-range {
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--cyan-bright);
             white-space: nowrap;
         }
 
-        .pricing-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
+        .p-acc-chevron {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.75rem;
+            transition: transform 0.3s var(--ease);
+            flex-shrink: 0;
         }
 
-        .pricing-list li {
+        .p-acc-item.open .p-acc-chevron {
+            transform: rotate(180deg);
+            color: var(--cyan-bright);
+        }
+
+        .p-acc-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s var(--ease-out);
+        }
+
+        .p-acc-inner {
+            padding: 0 20px 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2px 28px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 10px;
+        }
+
+        .p-row {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            gap: 12px;
-            padding: 10px 0;
+            gap: 14px;
+            padding: 8px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            font-size: 0.85rem;
-            line-height: 1.5;
+            font-size: 0.82rem;
+            line-height: 1.45;
         }
 
-        .pricing-list li:last-child {
-            border-bottom: none;
-        }
+        .p-row:last-child { border-bottom: none; }
 
-        .pricing-list .p-name {
-            color: rgba(255, 255, 255, 0.65);
+        .p-row .p-name {
+            color: rgba(255, 255, 255, 0.62);
             flex: 1;
         }
 
-        .pricing-list .p-price {
+        .p-row .p-price {
             color: var(--cyan-bright);
             font-weight: 600;
             font-family: var(--font-display);
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             white-space: nowrap;
             text-align: right;
         }
 
-        .pricing-empty {
+        .p-acc-empty {
+            padding: 40px 20px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 0.85rem;
             grid-column: 1 / -1;
+        }
+
+        .pricing-empty {
             text-align: center;
             padding: var(--space-xl);
             color: rgba(255, 255, 255, 0.4);
@@ -1060,8 +1084,8 @@
 
         .pricing-note {
             margin-top: var(--space-lg);
-            font-size: 0.78rem;
-            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.38);
             text-align: center;
             max-width: 720px;
             margin-left: auto;
@@ -1626,7 +1650,12 @@
             .hero-trust { gap: 16px; }
             .hero-trust-item { font-size: 0.75rem; }
             .footer-bottom { flex-direction: column; text-align: center; }
-            .pricing-grid { grid-template-columns: 1fr; }
+            .p-acc-inner { grid-template-columns: 1fr; }
+            .p-acc-meta { gap: 8px; }
+            .p-acc-range { font-size: 0.7rem; }
+            .p-acc-head { padding: 14px 16px; gap: 10px; }
+            .p-acc-title { font-size: 0.88rem; }
+            .p-acc-icon { width: 34px; height: 34px; font-size: 0.8rem; }
         }
 
         @media (max-width: 480px) {
@@ -1634,7 +1663,9 @@
             .estimate-card { padding: var(--space-md); }
             .contact-detail { gap: 10px; }
             .footer-social a { width: 34px; height: 34px; }
-            .pricing-tab { padding: 10px 16px; font-size: 0.75rem; }
+            .pricing-cat { padding: 8px 12px; font-size: 0.7rem; }
+            .p-acc-range { display: none; }
+            .p-acc-count { display: none; }
         }
     </style>
 </head>
@@ -1837,7 +1868,7 @@
         </div>
     </section>
 
-    <!-- PRICING (MODERN FUTURISTIC) -->
+    <!-- PRICING (COMPACT ACCORDION) -->
     <section class="pricing section-pad" id="pricing">
         <div class="container">
             <div class="section-header center reveal">
@@ -1846,164 +1877,200 @@
                 <p>Kathmandu Valley market reference rates. Final quote confirmed in writing after diagnosis.</p>
             </div>
 
-            <!-- Category Tabs -->
-            <div class="pricing-tabs reveal delay-1" id="pricingTabs">
-                <button class="pricing-tab active" data-category="all"><i class="fas fa-layer-group"></i> All Services</button>
-                <button class="pricing-tab" data-category="laptop"><i class="fas fa-laptop"></i> Laptop</button>
-                <button class="pricing-tab" data-category="desktop"><i class="fas fa-desktop"></i> Desktop</button>
-                <button class="pricing-tab" data-category="cctv"><i class="fas fa-video"></i> CCTV</button>
-                <button class="pricing-tab" data-category="network"><i class="fas fa-network-wired"></i> Networking</button>
-                <button class="pricing-tab" data-category="printer"><i class="fas fa-print"></i> Printer</button>
-                <button class="pricing-tab" data-category="logistics"><i class="fas fa-truck-fast"></i> Logistics</button>
+            <!-- Controls: Category pills + search -->
+            <div class="pricing-controls reveal delay-1">
+                <div class="pricing-cats" id="pricingCats">
+                    <button class="pricing-cat active" data-category="all"><i class="fas fa-layer-group"></i> All</button>
+                    <button class="pricing-cat" data-category="laptop"><i class="fas fa-laptop"></i> Laptop</button>
+                    <button class="pricing-cat" data-category="desktop"><i class="fas fa-desktop"></i> Desktop</button>
+                    <button class="pricing-cat" data-category="cctv"><i class="fas fa-video"></i> CCTV</button>
+                    <button class="pricing-cat" data-category="network"><i class="fas fa-network-wired"></i> Network</button>
+                    <button class="pricing-cat" data-category="printer"><i class="fas fa-print"></i> Printer</button>
+                    <button class="pricing-cat" data-category="logistics"><i class="fas fa-truck-fast"></i> Logistics</button>
+                </div>
+                <div class="pricing-search-wrap">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="pricing-search" id="pricingSearch" placeholder="Search a part or service..." />
+                </div>
             </div>
 
-            <!-- Search -->
-            <div class="pricing-search-wrap reveal delay-2">
-                <i class="fas fa-search"></i>
-                <input type="text" class="pricing-search" id="pricingSearch" placeholder="Search a service or part (e.g. battery, SSD, screen)..." />
-            </div>
-
-            <!-- Pricing Grid -->
-            <div class="pricing-grid" id="pricingGrid">
+            <!-- Accordion -->
+            <div class="pricing-accordion reveal delay-2" id="pricingAccordion">
 
                 <!-- LAPTOP -->
-                <div class="pricing-card" data-category="laptop">
-                    <div class="pricing-card-head">
-                        <div class="pricing-card-icon"><i class="fas fa-laptop"></i></div>
-                        <h3>Laptop Repair</h3>
-                        <span class="pricing-badge">Popular</span>
+                <div class="p-acc-item" data-category="laptop">
+                    <div class="p-acc-head">
+                        <div class="p-acc-icon"><i class="fas fa-laptop"></i></div>
+                        <h3 class="p-acc-title">Laptop Repair</h3>
+                        <span class="p-acc-count">12 items</span>
+                        <div class="p-acc-meta">
+                            <span class="p-acc-range">NPR 500 – 25,000</span>
+                            <i class="fas fa-chevron-down p-acc-chevron"></i>
+                        </div>
                     </div>
-                    <ul class="pricing-list">
-                        <li><span class="p-name">Normal servicing (cleaning, thermal paste)</span><span class="p-price">NPR 1,000 – 2,500</span></li>
-                        <li><span class="p-name">Diagnosis (waived on repair)</span><span class="p-price">From NPR 1,000</span></li>
-                        <li><span class="p-name">Windows installation &amp; driver setup</span><span class="p-price">NPR 500 – 1,500</span></li>
-                        <li><span class="p-name">Charging port / DC circuit repair</span><span class="p-price">NPR 1,000 – 5,000</span></li>
-                        <li><span class="p-name">Motherboard repair (chip-level)</span><span class="p-price">NPR 3,000 – 15,000+</span></li>
-                        <li><span class="p-name">Gaming laptop motherboard repair</span><span class="p-price">From NPR 9,000</span></li>
-                        <li><span class="p-name">RAM upgrade (8GB – 16GB DDR4/DDR5)</span><span class="p-price">NPR 2,500 – 13,000</span></li>
-                        <li><span class="p-name">SSD upgrade (256GB – 1TB NVMe)</span><span class="p-price">NPR 3,000 – 10,000</span></li>
-                        <li><span class="p-name">Battery replacement (standard / ultrabook)</span><span class="p-price">NPR 3,500 – 10,000</span></li>
-                        <li><span class="p-name">Keyboard replacement (standard / backlit)</span><span class="p-price">NPR 2,000 – 6,000+</span></li>
-                        <li><span class="p-name">Screen replacement (HD / FHD IPS / Touch)</span><span class="p-price">NPR 4,000 – 25,000</span></li>
-                        <li><span class="p-name">Pickup &amp; delivery (within / beyond 5 km)</span><span class="p-price">NPR 500 / 1,000</span></li>
-                    </ul>
+                    <div class="p-acc-body">
+                        <div class="p-acc-inner">
+                            <div class="p-row"><span class="p-name">Normal servicing (cleaning, thermal paste)</span><span class="p-price">NPR 1,000 – 2,500</span></div>
+                            <div class="p-row"><span class="p-name">Diagnosis (waived on repair)</span><span class="p-price">From NPR 1,000</span></div>
+                            <div class="p-row"><span class="p-name">Windows installation &amp; driver setup</span><span class="p-price">NPR 500 – 1,500</span></div>
+                            <div class="p-row"><span class="p-name">Charging port / DC circuit repair</span><span class="p-price">NPR 1,000 – 5,000</span></div>
+                            <div class="p-row"><span class="p-name">Motherboard repair (chip-level)</span><span class="p-price">NPR 3,000 – 15,000+</span></div>
+                            <div class="p-row"><span class="p-name">Gaming laptop motherboard repair</span><span class="p-price">From NPR 9,000</span></div>
+                            <div class="p-row"><span class="p-name">RAM upgrade (8GB – 16GB DDR4/DDR5)</span><span class="p-price">NPR 2,500 – 13,000</span></div>
+                            <div class="p-row"><span class="p-name">SSD upgrade (256GB – 1TB NVMe)</span><span class="p-price">NPR 3,000 – 10,000</span></div>
+                            <div class="p-row"><span class="p-name">Battery replacement (standard / ultrabook)</span><span class="p-price">NPR 3,500 – 10,000</span></div>
+                            <div class="p-row"><span class="p-name">Keyboard replacement (standard / backlit)</span><span class="p-price">NPR 2,000 – 6,000+</span></div>
+                            <div class="p-row"><span class="p-name">Screen replacement (HD / FHD IPS / Touch)</span><span class="p-price">NPR 4,000 – 25,000</span></div>
+                            <div class="p-row"><span class="p-name">Pickup &amp; delivery (within / beyond 5 km)</span><span class="p-price">NPR 500 / 1,000</span></div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- DESKTOP -->
-                <div class="pricing-card" data-category="desktop">
-                    <div class="pricing-card-head">
-                        <div class="pricing-card-icon"><i class="fas fa-desktop"></i></div>
-                        <h3>Desktop Repair</h3>
-                        <span class="pricing-badge">Office &amp; Gaming</span>
+                <div class="p-acc-item" data-category="desktop">
+                    <div class="p-acc-head">
+                        <div class="p-acc-icon"><i class="fas fa-desktop"></i></div>
+                        <h3 class="p-acc-title">Desktop Repair</h3>
+                        <span class="p-acc-count">12 items</span>
+                        <div class="p-acc-meta">
+                            <span class="p-acc-range">NPR 250 – 20,000+</span>
+                            <i class="fas fa-chevron-down p-acc-chevron"></i>
+                        </div>
                     </div>
-                    <ul class="pricing-list">
-                        <li><span class="p-name">Normal desktop servicing</span><span class="p-price">NPR 1,000 – 2,500</span></li>
-                        <li><span class="p-name">Gaming / workstation deep servicing</span><span class="p-price">From NPR 2,500</span></li>
-                        <li><span class="p-name">Hardware &amp; software diagnosis</span><span class="p-price">NPR 500 – 1,000</span></li>
-                        <li><span class="p-name">Windows installation &amp; driver setup</span><span class="p-price">NPR 500 – 1,500</span></li>
-                        <li><span class="p-name">Custom PC assembly &amp; OS setup</span><span class="p-price">NPR 1,500 – 3,500</span></li>
-                        <li><span class="p-name">Desktop AMC (per PC / month)</span><span class="p-price">From NPR 250</span></li>
-                        <li><span class="p-name">Motherboard repair (chip-level)</span><span class="p-price">NPR 1,800 – 6,500+</span></li>
-                        <li><span class="p-name">Graphics card (GPU) repair</span><span class="p-price">NPR 3,000 – 15,000</span></li>
-                        <li><span class="p-name">SMPS / PSU replacement (office / gaming)</span><span class="p-price">NPR 1,000 – 20,000+</span></li>
-                        <li><span class="p-name">RAM upgrade (8GB – 32GB DDR4/DDR5)</span><span class="p-price">NPR 2,500 – 12,000+</span></li>
-                        <li><span class="p-name">SSD upgrade (256GB – 1TB SATA/NVMe)</span><span class="p-price">NPR 3,000 – 10,000+</span></li>
-                        <li><span class="p-name">On-site visit &amp; troubleshooting</span><span class="p-price">NPR 500 – 1,000</span></li>
-                    </ul>
+                    <div class="p-acc-body">
+                        <div class="p-acc-inner">
+                            <div class="p-row"><span class="p-name">Normal desktop servicing</span><span class="p-price">NPR 1,000 – 2,500</span></div>
+                            <div class="p-row"><span class="p-name">Gaming / workstation deep servicing</span><span class="p-price">From NPR 2,500</span></div>
+                            <div class="p-row"><span class="p-name">Hardware &amp; software diagnosis</span><span class="p-price">NPR 500 – 1,000</span></div>
+                            <div class="p-row"><span class="p-name">Windows installation &amp; driver setup</span><span class="p-price">NPR 500 – 1,500</span></div>
+                            <div class="p-row"><span class="p-name">Custom PC assembly &amp; OS setup</span><span class="p-price">NPR 1,500 – 3,500</span></div>
+                            <div class="p-row"><span class="p-name">Desktop AMC (per PC / month)</span><span class="p-price">From NPR 250</span></div>
+                            <div class="p-row"><span class="p-name">Motherboard repair (chip-level)</span><span class="p-price">NPR 1,800 – 6,500+</span></div>
+                            <div class="p-row"><span class="p-name">Graphics card (GPU) repair</span><span class="p-price">NPR 3,000 – 15,000</span></div>
+                            <div class="p-row"><span class="p-name">SMPS / PSU replacement (office / gaming)</span><span class="p-price">NPR 1,000 – 20,000+</span></div>
+                            <div class="p-row"><span class="p-name">RAM upgrade (8GB – 32GB DDR4/DDR5)</span><span class="p-price">NPR 2,500 – 12,000+</span></div>
+                            <div class="p-row"><span class="p-name">SSD upgrade (256GB – 1TB SATA/NVMe)</span><span class="p-price">NPR 3,000 – 10,000+</span></div>
+                            <div class="p-row"><span class="p-name">On-site visit &amp; troubleshooting</span><span class="p-price">NPR 500 – 1,000</span></div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- CCTV -->
-                <div class="pricing-card" data-category="cctv">
-                    <div class="pricing-card-head">
-                        <div class="pricing-card-icon"><i class="fas fa-video"></i></div>
-                        <h3>CCTV &amp; Surveillance</h3>
-                        <span class="pricing-badge">Installation</span>
+                <div class="p-acc-item" data-category="cctv">
+                    <div class="p-acc-head">
+                        <div class="p-acc-icon"><i class="fas fa-video"></i></div>
+                        <h3 class="p-acc-title">CCTV &amp; Surveillance</h3>
+                        <span class="p-acc-count">12 items</span>
+                        <div class="p-acc-meta">
+                            <span class="p-acc-range">NPR 500 – 75,000+</span>
+                            <i class="fas fa-chevron-down p-acc-chevron"></i>
+                        </div>
                     </div>
-                    <ul class="pricing-list">
-                        <li><span class="p-name">Camera mounting &amp; installation (per cam)</span><span class="p-price">NPR 1,000 – 1,400</span></li>
-                        <li><span class="p-name">DVR / NVR setup &amp; remote view config</span><span class="p-price">NPR 2,000 – 3,000</span></li>
-                        <li><span class="p-name">CCTV repair &amp; maintenance check</span><span class="p-price">NPR 500 – 1,000</span></li>
-                        <li><span class="p-name">DVR password reset / ISP router change</span><span class="p-price">NPR 800 – 1,500</span></li>
-                        <li><span class="p-name">Biometric / door access installation</span><span class="p-price">From NPR 4,000</span></li>
-                        <li><span class="p-name">2MP Analog HD camera (Dome / Bullet)</span><span class="p-price">NPR 2,200 – 3,500</span></li>
-                        <li><span class="p-name">2MP IP network camera (PoE)</span><span class="p-price">NPR 5,400 – 6,700</span></li>
-                        <li><span class="p-name">ColorVu / Full-Color night vision IP camera</span><span class="p-price">NPR 8,700 – 12,500</span></li>
-                        <li><span class="p-name">4MP – 8MP (4K) / 4G SIM security camera</span><span class="p-price">NPR 7,500 – 29,500</span></li>
-                        <li><span class="p-name">4/8/16-channel DVR or NVR (without HDD)</span><span class="p-price">NPR 6,400 – 15,000</span></li>
-                        <li><span class="p-name">4-Camera Analog combo (cameras + DVR + HDD + wire)</span><span class="p-price">NPR 21,500 – 30,500</span></li>
-                        <li><span class="p-name">7-8 Camera ColorVu / Full-HD combo</span><span class="p-price">NPR 48,000 – 75,000+</span></li>
-                    </ul>
+                    <div class="p-acc-body">
+                        <div class="p-acc-inner">
+                            <div class="p-row"><span class="p-name">Camera mounting &amp; installation (per cam)</span><span class="p-price">NPR 1,000 – 1,400</span></div>
+                            <div class="p-row"><span class="p-name">DVR / NVR setup &amp; remote view config</span><span class="p-price">NPR 2,000 – 3,000</span></div>
+                            <div class="p-row"><span class="p-name">CCTV repair &amp; maintenance check</span><span class="p-price">NPR 500 – 1,000</span></div>
+                            <div class="p-row"><span class="p-name">DVR password reset / ISP router change</span><span class="p-price">NPR 800 – 1,500</span></div>
+                            <div class="p-row"><span class="p-name">Biometric / door access installation</span><span class="p-price">From NPR 4,000</span></div>
+                            <div class="p-row"><span class="p-name">2MP Analog HD camera (Dome / Bullet)</span><span class="p-price">NPR 2,200 – 3,500</span></div>
+                            <div class="p-row"><span class="p-name">2MP IP network camera (PoE)</span><span class="p-price">NPR 5,400 – 6,700</span></div>
+                            <div class="p-row"><span class="p-name">ColorVu / Full-Color night vision IP camera</span><span class="p-price">NPR 8,700 – 12,500</span></div>
+                            <div class="p-row"><span class="p-name">4MP – 8MP (4K) / 4G SIM security camera</span><span class="p-price">NPR 7,500 – 29,500</span></div>
+                            <div class="p-row"><span class="p-name">4/8/16-channel DVR or NVR (without HDD)</span><span class="p-price">NPR 6,400 – 15,000</span></div>
+                            <div class="p-row"><span class="p-name">4-Camera Analog combo (cameras + DVR + HDD + wire)</span><span class="p-price">NPR 21,500 – 30,500</span></div>
+                            <div class="p-row"><span class="p-name">7-8 Camera ColorVu / Full-HD combo</span><span class="p-price">NPR 48,000 – 75,000+</span></div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- NETWORKING -->
-                <div class="pricing-card" data-category="network">
-                    <div class="pricing-card-head">
-                        <div class="pricing-card-icon"><i class="fas fa-network-wired"></i></div>
-                        <h3>Networking &amp; Cabling</h3>
-                        <span class="pricing-badge">Home &amp; Office</span>
+                <!-- NETWORK -->
+                <div class="p-acc-item" data-category="network">
+                    <div class="p-acc-head">
+                        <div class="p-acc-icon"><i class="fas fa-network-wired"></i></div>
+                        <h3 class="p-acc-title">Networking &amp; Cabling</h3>
+                        <span class="p-acc-count">12 items</span>
+                        <div class="p-acc-meta">
+                            <span class="p-acc-range">NPR 100 – 2,50,000</span>
+                            <i class="fas fa-chevron-down p-acc-chevron"></i>
+                        </div>
                     </div>
-                    <ul class="pricing-list">
-                        <li><span class="p-name">Network troubleshooting &amp; on-site visit</span><span class="p-price">NPR 500 – 1,000</span></li>
-                        <li><span class="p-name">RJ45 / LAN socket installation (per point)</span><span class="p-price">NPR 600</span></li>
-                        <li><span class="p-name">Secondary router / Wi-Fi extender setup</span><span class="p-price">NPR 800 – 1,500</span></li>
-                        <li><span class="p-name">Structured Cat6 cabling &amp; rack setup</span><span class="p-price">From NPR 4,500</span></li>
-                        <li><span class="p-name">Dual-ISP failover, VLAN &amp; firewall config</span><span class="p-price">NPR 3,500 – 10,000+</span></li>
-                        <li><span class="p-name">Dual-band Wi-Fi 6 router / Mesh system</span><span class="p-price">NPR 7,500 – 23,000</span></li>
-                        <li><span class="p-name">Dual-band Wi-Fi 7 router / Mesh system</span><span class="p-price">NPR 15,000 – 18,000+</span></li>
-                        <li><span class="p-name">Multi-WAN Gigabit VPN gateway router</span><span class="p-price">NPR 25,000 – 28,000</span></li>
-                        <li><span class="p-name">Unmanaged Gigabit switch (16/24-port)</span><span class="p-price">NPR 7,900 – 12,000</span></li>
-                        <li><span class="p-name">RJ45 Cat6 clamping (all-inclusive per piece)</span><span class="p-price">NPR 100 – 600</span></li>
-                        <li><span class="p-name">Basic small office network (10-15 users)</span><span class="p-price">From NPR 25,000</span></li>
-                        <li><span class="p-name">Standard small office (5-20 users)</span><span class="p-price">NPR 35,000 – 2,50,000</span></li>
-                    </ul>
+                    <div class="p-acc-body">
+                        <div class="p-acc-inner">
+                            <div class="p-row"><span class="p-name">Network troubleshooting &amp; on-site visit</span><span class="p-price">NPR 500 – 1,000</span></div>
+                            <div class="p-row"><span class="p-name">RJ45 / LAN socket installation (per point)</span><span class="p-price">NPR 600</span></div>
+                            <div class="p-row"><span class="p-name">Secondary router / Wi-Fi extender setup</span><span class="p-price">NPR 800 – 1,500</span></div>
+                            <div class="p-row"><span class="p-name">Structured Cat6 cabling &amp; rack setup</span><span class="p-price">From NPR 4,500</span></div>
+                            <div class="p-row"><span class="p-name">Dual-ISP failover, VLAN &amp; firewall config</span><span class="p-price">NPR 3,500 – 10,000+</span></div>
+                            <div class="p-row"><span class="p-name">Dual-band Wi-Fi 6 router / Mesh system</span><span class="p-price">NPR 7,500 – 23,000</span></div>
+                            <div class="p-row"><span class="p-name">Dual-band Wi-Fi 7 router / Mesh system</span><span class="p-price">NPR 15,000 – 18,000+</span></div>
+                            <div class="p-row"><span class="p-name">Multi-WAN Gigabit VPN gateway router</span><span class="p-price">NPR 25,000 – 28,000</span></div>
+                            <div class="p-row"><span class="p-name">Unmanaged Gigabit switch (16/24-port)</span><span class="p-price">NPR 7,900 – 12,000</span></div>
+                            <div class="p-row"><span class="p-name">RJ45 Cat6 clamping (all-inclusive per piece)</span><span class="p-price">NPR 100 – 600</span></div>
+                            <div class="p-row"><span class="p-name">Basic small office network (10-15 users)</span><span class="p-price">From NPR 25,000</span></div>
+                            <div class="p-row"><span class="p-name">Standard small office (5-20 users)</span><span class="p-price">NPR 35,000 – 2,50,000</span></div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- PRINTER -->
-                <div class="pricing-card" data-category="printer">
-                    <div class="pricing-card-head">
-                        <div class="pricing-card-icon"><i class="fas fa-print"></i></div>
-                        <h3>Printer Repair &amp; Service</h3>
-                        <span class="pricing-badge">Laser &amp; InkTank</span>
+                <div class="p-acc-item" data-category="printer">
+                    <div class="p-acc-head">
+                        <div class="p-acc-icon"><i class="fas fa-print"></i></div>
+                        <h3 class="p-acc-title">Printer Repair &amp; Service</h3>
+                        <span class="p-acc-count">12 items</span>
+                        <div class="p-acc-meta">
+                            <span class="p-acc-range">NPR 400 – 6,500+</span>
+                            <i class="fas fa-chevron-down p-acc-chevron"></i>
+                        </div>
                     </div>
-                    <ul class="pricing-list">
-                        <li><span class="p-name">A4 Laser / Inkjet general servicing</span><span class="p-price">NPR 500 – 1,500</span></li>
-                        <li><span class="p-name">A3 Copier / heavy-duty multifunction servicing</span><span class="p-price">NPR 1,500 – 2,500</span></li>
-                        <li><span class="p-name">Deep cleaning, mechanical overhaul &amp; alignment</span><span class="p-price">From NPR 3,000</span></li>
-                        <li><span class="p-name">Network / Wi-Fi printer sharing &amp; driver setup</span><span class="p-price">NPR 500 – 1,000</span></li>
-                        <li><span class="p-name">Office Printer AMC (per printer / month)</span><span class="p-price">From NPR 400</span></li>
-                        <li><span class="p-name">Inkjet / EcoTank printhead cleaning &amp; flushing</span><span class="p-price">NPR 500 – 1,500</span></li>
-                        <li><span class="p-name">EcoTank waste ink pad replacement &amp; reset</span><span class="p-price">NPR 800 – 1,800</span></li>
-                        <li><span class="p-name">Paper pickup roller / separation pad repair</span><span class="p-price">NPR 800 – 1,500</span></li>
-                        <li><span class="p-name">Laser fuser film / heating element repair</span><span class="p-price">NPR 2,000 – 5,000</span></li>
-                        <li><span class="p-name">Formatter / logic board / power supply repair</span><span class="p-price">NPR 1,500 – 6,500+</span></li>
-                        <li><span class="p-name">POS thermal receipt &amp; barcode printer repair</span><span class="p-price">NPR 800 – 2,500</span></li>
-                        <li><span class="p-name">Toner refill (HP, Canon, Brother, Pantum)</span><span class="p-price">NPR 500 – 1,200</span></li>
-                    </ul>
+                    <div class="p-acc-body">
+                        <div class="p-acc-inner">
+                            <div class="p-row"><span class="p-name">A4 Laser / Inkjet general servicing</span><span class="p-price">NPR 500 – 1,500</span></div>
+                            <div class="p-row"><span class="p-name">A3 Copier / heavy-duty multifunction servicing</span><span class="p-price">NPR 1,500 – 2,500</span></div>
+                            <div class="p-row"><span class="p-name">Deep cleaning, mechanical overhaul &amp; alignment</span><span class="p-price">From NPR 3,000</span></div>
+                            <div class="p-row"><span class="p-name">Network / Wi-Fi printer sharing &amp; driver setup</span><span class="p-price">NPR 500 – 1,000</span></div>
+                            <div class="p-row"><span class="p-name">Office Printer AMC (per printer / month)</span><span class="p-price">From NPR 400</span></div>
+                            <div class="p-row"><span class="p-name">Inkjet / EcoTank printhead cleaning &amp; flushing</span><span class="p-price">NPR 500 – 1,500</span></div>
+                            <div class="p-row"><span class="p-name">EcoTank waste ink pad replacement &amp; reset</span><span class="p-price">NPR 800 – 1,800</span></div>
+                            <div class="p-row"><span class="p-name">Paper pickup roller / separation pad repair</span><span class="p-price">NPR 800 – 1,500</span></div>
+                            <div class="p-row"><span class="p-name">Laser fuser film / heating element repair</span><span class="p-price">NPR 2,000 – 5,000</span></div>
+                            <div class="p-row"><span class="p-name">Formatter / logic board / power supply repair</span><span class="p-price">NPR 1,500 – 6,500+</span></div>
+                            <div class="p-row"><span class="p-name">POS thermal receipt &amp; barcode printer repair</span><span class="p-price">NPR 800 – 2,500</span></div>
+                            <div class="p-row"><span class="p-name">Toner refill (HP, Canon, Brother, Pantum)</span><span class="p-price">NPR 500 – 1,200</span></div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- LOGISTICS -->
-                <div class="pricing-card" data-category="logistics">
-                    <div class="pricing-card-head">
-                        <div class="pricing-card-icon"><i class="fas fa-truck-fast"></i></div>
-                        <h3>On-Site &amp; Logistics</h3>
-                        <span class="pricing-badge">Valley-Wide</span>
+                <div class="p-acc-item" data-category="logistics">
+                    <div class="p-acc-head">
+                        <div class="p-acc-icon"><i class="fas fa-truck-fast"></i></div>
+                        <h3 class="p-acc-title">On-Site &amp; Logistics</h3>
+                        <span class="p-acc-count">8 items</span>
+                        <div class="p-acc-meta">
+                            <span class="p-acc-range">NPR 500 – Custom</span>
+                            <i class="fas fa-chevron-down p-acc-chevron"></i>
+                        </div>
                     </div>
-                    <ul class="pricing-list">
-                        <li><span class="p-name">On-site home / office visit &amp; troubleshooting</span><span class="p-price">NPR 500 – 1,000</span></li>
-                        <li><span class="p-name">CPU pickup &amp; delivery (within / beyond 5 km)</span><span class="p-price">NPR 500 / 1,000</span></li>
-                        <li><span class="p-name">Data recovery (HDD / SSD)</span><span class="p-price">Quoted by condition</span></li>
-                        <li><span class="p-name">Hinge repair / body casing fabrication</span><span class="p-price">Quoted after inspection</span></li>
-                        <li><span class="p-name">Authorized service center benchmark</span><span class="p-price">20% – 40% higher</span></li>
-                        <li><span class="p-name">Corporate AMC (custom quote per device)</span><span class="p-price">Custom</span></li>
-                        <li><span class="p-name">Diagnosis fee (waived on repair)</span><span class="p-price">NPR 500</span></li>
-                        <li><span class="p-name">Warranty on every repair</span><span class="p-price">7 days</span></li>
-                    </ul>
+                    <div class="p-acc-body">
+                        <div class="p-acc-inner">
+                            <div class="p-row"><span class="p-name">On-site home / office visit &amp; troubleshooting</span><span class="p-price">NPR 500 – 1,000</span></div>
+                            <div class="p-row"><span class="p-name">CPU pickup &amp; delivery (within / beyond 5 km)</span><span class="p-price">NPR 500 / 1,000</span></div>
+                            <div class="p-row"><span class="p-name">Data recovery (HDD / SSD)</span><span class="p-price">Quoted by condition</span></div>
+                            <div class="p-row"><span class="p-name">Hinge repair / body casing fabrication</span><span class="p-price">Quoted after inspection</span></div>
+                            <div class="p-row"><span class="p-name">Authorized service center benchmark</span><span class="p-price">20% – 40% higher</span></div>
+                            <div class="p-row"><span class="p-name">Corporate AMC (custom quote per device)</span><span class="p-price">Custom</span></div>
+                            <div class="p-row"><span class="p-name">Diagnosis fee (waived on repair)</span><span class="p-price">NPR 500</span></div>
+                            <div class="p-row"><span class="p-name">Warranty on every repair</span><span class="p-price">7 days</span></div>
+                        </div>
+                    </div>
                 </div>
 
             </div>
 
             <div class="pricing-empty" id="pricingEmpty" style="display:none;">
-                <i class="fas fa-search" style="font-size:1.5rem; margin-bottom:10px; display:block; opacity:0.5;"></i>
+                <i class="fas fa-search" style="font-size:1.4rem; margin-bottom:10px; display:block; opacity:0.5;"></i>
                 No matching service found. Try another keyword or category.
             </div>
 
@@ -2440,31 +2507,94 @@
                 });
             });
 
-            // ── PRICING: CATEGORY TABS + SEARCH ──
-            const tabs = document.querySelectorAll('.pricing-tab');
-            const pricingCards = document.querySelectorAll('.pricing-card');
+            // ── PRICING ACCORDION + CATEGORIES + SEARCH ──
+            const accItems = document.querySelectorAll('.p-acc-item');
+            const catButtons = document.querySelectorAll('.pricing-cat');
             const searchInput = document.getElementById('pricingSearch');
             const emptyState = document.getElementById('pricingEmpty');
             let activeCategory = 'all';
             let searchQuery = '';
 
-            function filterPricing() {
-                let visibleCount = 0;
-                pricingCards.forEach(card => {
-                    const category = card.getAttribute('data-category');
-                    const text = card.textContent.toLowerCase();
-                    const matchesCategory = activeCategory === 'all' || category === activeCategory;
-                    const matchesSearch = searchQuery === '' || text.includes(searchQuery);
-                    const show = matchesCategory && matchesSearch;
-                    card.style.display = show ? '' : 'none';
-                    if (show) visibleCount++;
-                });
-                emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+            // Open first item by default
+            function openItem(item) {
+                const body = item.querySelector('.p-acc-body');
+                const inner = body.querySelector('.p-acc-inner');
+                body.style.maxHeight = inner.scrollHeight + 40 + 'px';
+                item.classList.add('open');
             }
 
-            tabs.forEach(tab => {
-                tab.addEventListener('click', function() {
-                    tabs.forEach(t => t.classList.remove('active'));
+            function closeItem(item) {
+                const body = item.querySelector('.p-acc-body');
+                body.style.maxHeight = '0px';
+                item.classList.remove('open');
+            }
+
+            function toggleItem(item) {
+                if (item.classList.contains('open')) {
+                    closeItem(item);
+                } else {
+                    openItem(item);
+                }
+            }
+
+            accItems.forEach(item => {
+                const head = item.querySelector('.p-acc-head');
+                head.addEventListener('click', () => toggleItem(item));
+            });
+
+            // Open first item initially
+            if (accItems.length) openItem(accItems[0]);
+
+            // Filtering
+            function filterPricing() {
+                let visibleItems = 0;
+
+                accItems.forEach(item => {
+                    const category = item.getAttribute('data-category');
+                    const matchesCategory = activeCategory === 'all' || category === activeCategory;
+
+                    // Search inside rows
+                    const rows = item.querySelectorAll('.p-row');
+                    let visibleRows = 0;
+
+                    rows.forEach(row => {
+                        const text = row.textContent.toLowerCase();
+                        const matchesSearch = searchQuery === '' || text.includes(searchQuery);
+                        row.style.display = matchesSearch ? '' : 'none';
+                        if (matchesSearch) visibleRows++;
+                    });
+
+                    const itemMatch = matchesCategory && (searchQuery === '' || visibleRows > 0);
+                    item.style.display = itemMatch ? '' : 'none';
+
+                    // Update count
+                    const countEl = item.querySelector('.p-acc-count');
+                    if (countEl) countEl.textContent = visibleRows + ' item' + (visibleRows === 1 ? '' : 's');
+
+                    if (itemMatch) {
+                        visibleItems++;
+                        // If search active, open matching items automatically
+                        if (searchQuery !== '' && visibleRows > 0) {
+                            openItem(item);
+                        }
+                    }
+                });
+
+                emptyState.style.display = visibleItems === 0 ? 'block' : 'none';
+
+                // Recalculate max-height for open items after filter
+                accItems.forEach(item => {
+                    if (item.classList.contains('open') && item.style.display !== 'none') {
+                        const body = item.querySelector('.p-acc-body');
+                        const inner = body.querySelector('.p-acc-inner');
+                        body.style.maxHeight = inner.scrollHeight + 40 + 'px';
+                    }
+                });
+            }
+
+            catButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    catButtons.forEach(b => b.classList.remove('active'));
                     this.classList.add('active');
                     activeCategory = this.getAttribute('data-category');
                     filterPricing();
@@ -2474,6 +2604,17 @@
             searchInput.addEventListener('input', function() {
                 searchQuery = this.value.trim().toLowerCase();
                 filterPricing();
+            });
+
+            // Handle window resize for accordion heights
+            window.addEventListener('resize', function() {
+                accItems.forEach(item => {
+                    if (item.classList.contains('open') && item.style.display !== 'none') {
+                        const body = item.querySelector('.p-acc-body');
+                        const inner = body.querySelector('.p-acc-inner');
+                        body.style.maxHeight = inner.scrollHeight + 40 + 'px';
+                    }
+                });
             });
 
             // ── CONTACT FORM (Web3Forms) ──
