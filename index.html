@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SujitTech — Premium Laptop & Desktop Repair | Kathmandu Valley</title>
-    <meta name="description" content="SujitTech is Kathmandu Valley's premier laptop and desktop repair specialists. Normal to chip-level motherboard repair with honest diagnosis, transparent pricing, and expert care." />
+    <title>SujitTech — Premium Laptop & Desktop Repair + IT Accessories Store | Kathmandu Valley</title>
+    <meta name="description" content="SujitTech is Kathmandu Valley's premier laptop and desktop repair specialist and IT accessories store. Normal to chip-level motherboard repair, honest diagnosis, transparent pricing, and genuine SSDs, RAM, chargers and networking gear." />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -266,15 +266,15 @@
         .main-nav {
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 2px;
         }
 
         .main-nav a {
-            font-size: 0.875rem;
+            font-size: 0.82rem;
             font-weight: 500;
             color: var(--text-primary);
             text-decoration: none;
-            padding: 10px 16px;
+            padding: 10px 13px;
             border-radius: var(--radius-sm);
             transition: all 0.2s;
             position: relative;
@@ -284,8 +284,8 @@
             content: '';
             position: absolute;
             bottom: 6px;
-            left: 16px;
-            right: 16px;
+            left: 13px;
+            right: 13px;
             height: 2px;
             background: var(--cyan);
             transform: scaleX(0);
@@ -415,7 +415,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 16px 20px;
+            padding: 14px 20px;
             color: var(--text-primary);
             text-decoration: none;
             font-weight: 500;
@@ -728,6 +728,206 @@
             font-weight: 400;
         }
 
+        /* ── ABOUT / WHO YOU'RE DEALING WITH ── */
+        .about {
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 15% 20%, rgba(0, 161, 181, 0.12) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 80%, rgba(0, 161, 181, 0.07) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .about .container { position: relative; z-index: 2; }
+        .about .eyebrow { color: var(--cyan-bright); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        .about h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+            color: var(--white);
+            margin-bottom: var(--space-md);
+        }
+
+        .about h2 em {
+            font-style: italic;
+            color: var(--cyan-bright);
+        }
+
+        .about-lead {
+            font-size: clamp(1rem, 1.35vw, 1.08rem);
+            color: rgba(255, 255, 255, 0.68);
+            line-height: 1.85;
+            margin-bottom: var(--space-lg);
+        }
+
+        .about-quote {
+            position: relative;
+            padding: 22px 24px 22px 56px;
+            background: rgba(0, 161, 181, 0.08);
+            border: 1px solid rgba(0, 161, 181, 0.22);
+            border-radius: var(--radius-md);
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.02rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.86);
+            margin-bottom: var(--space-lg);
+        }
+
+        .about-quote::before {
+            content: '\201C';
+            position: absolute;
+            left: 20px;
+            top: 10px;
+            font-family: var(--font-serif);
+            font-size: 3.2rem;
+            line-height: 1;
+            color: var(--cyan-bright);
+            opacity: 0.45;
+        }
+
+        .about-points {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .about-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .about-point i {
+            color: var(--cyan-bright);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .bench-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .bench-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cyan), transparent);
+        }
+
+        .bench-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--cyan-bright);
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bench-title::before {
+            content: '';
+            width: 20px;
+            height: 1px;
+            background: var(--cyan-bright);
+        }
+
+        .bench-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bench-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .bench-item:last-child { border-bottom: none; }
+
+        .bench-item > i {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: rgba(0, 161, 181, 0.15);
+            border: 1px solid rgba(0, 161, 181, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cyan-bright);
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .bench-item strong {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .bench-item span {
+            display: block;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.5;
+            margin-top: 2px;
+        }
+
+        .bench-foot {
+            margin-top: var(--space-md);
+            padding-top: var(--space-md);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.78rem;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .bench-foot i {
+            color: var(--cyan-bright);
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
         /* ── SERVICES ── */
         .services {
             background: var(--white);
@@ -815,6 +1015,374 @@
             color: var(--text-tertiary);
         }
 
+        /* ── STORE / MARKETPLACE ── */
+        .store {
+            background: var(--off-white);
+            position: relative;
+        }
+
+        .store-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .store-cats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .store-cat {
+            padding: 9px 16px;
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 100px;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s var(--ease);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .store-cat i { font-size: 0.72rem; opacity: 0.75; }
+
+        .store-cat:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            transform: translateY(-1px);
+        }
+
+        .store-cat.active {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: var(--white);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .store-search-wrap {
+            position: relative;
+            flex: 0 1 260px;
+            min-width: 200px;
+        }
+
+        .store-search {
+            width: 100%;
+            padding: 11px 16px 11px 40px;
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            color: var(--text-primary);
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 100px;
+            transition: all 0.2s;
+        }
+
+        .store-search::placeholder { color: var(--text-tertiary); }
+
+        .store-search:focus {
+            outline: none;
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px var(--cyan-glow);
+        }
+
+        .store-search-wrap > i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+            font-size: 0.8rem;
+            pointer-events: none;
+        }
+
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-md);
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .product-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: all 0.35s var(--ease-out);
+            animation: cardIn 0.45s var(--ease-out) backwards;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-medium);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-photo {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            background: var(--light-gray);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s var(--ease-out);
+        }
+
+        .product-card:hover .product-photo img {
+            transform: scale(1.05);
+        }
+
+        .product-photo .photo-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: var(--text-tertiary);
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            text-align: center;
+            padding: 0.75rem;
+        }
+
+        .product-photo .photo-placeholder i {
+            font-size: 1.4rem;
+            opacity: 0.45;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 0.58rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 9px;
+            border-radius: 100px;
+            background: var(--cyan);
+            color: var(--white);
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0, 161, 181, 0.35);
+        }
+
+        .product-body {
+            padding: var(--space-md);
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+
+        .product-spec {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin-bottom: 14px;
+            flex: 1;
+        }
+
+        .product-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .product-price {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--navy);
+            white-space: nowrap;
+        }
+
+        .product-add {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 14px;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: all 0.2s var(--ease);
+            white-space: nowrap;
+        }
+
+        .product-add:hover { background: var(--cyan); }
+
+        .product-add.added {
+            background: var(--cyan);
+            pointer-events: none;
+        }
+
+        .store-empty {
+            text-align: center;
+            padding: var(--space-xl);
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+            grid-column: 1 / -1;
+        }
+
+        .store-note {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            justify-content: center;
+            max-width: 820px;
+            margin: var(--space-lg) auto 0;
+            font-size: 0.78rem;
+            line-height: 1.7;
+            color: var(--text-tertiary);
+        }
+
+        .store-note i {
+            color: var(--cyan);
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        /* ── CART BAR ── */
+        .cart-bar {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translate(-50%, 170%);
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 10px 12px 10px 22px;
+            background: var(--navy);
+            border: 1px solid rgba(0, 161, 181, 0.35);
+            border-radius: 100px;
+            box-shadow: var(--shadow-xl);
+            transition: transform 0.45s var(--ease-out), opacity 0.3s;
+            opacity: 0;
+            pointer-events: none;
+            max-width: 94vw;
+        }
+
+        .cart-bar.open {
+            transform: translate(-50%, 0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cart-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--white);
+            white-space: nowrap;
+        }
+
+        .cart-info i {
+            color: var(--cyan-bright);
+            font-size: 0.85rem;
+        }
+
+        .cart-sep {
+            width: 1px;
+            height: 16px;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .cart-info strong {
+            font-family: var(--font-display);
+            color: var(--cyan-bright);
+        }
+
+        .cart-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-clear {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cart-clear:hover {
+            background: rgba(255, 255, 255, 0.16);
+            color: var(--white);
+        }
+
+        .cart-order {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--cyan);
+            color: var(--white);
+            border-radius: 100px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.2s var(--ease);
+        }
+
+        .cart-order:hover {
+            background: var(--cyan-bright);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(0, 161, 181, 0.35);
+        }
+
         /* ── PRICING (COMPACT ACCORDION) ── */
         .pricing {
             background: var(--navy);
@@ -873,6 +1441,7 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
+            font-family: var(--font-sans);
         }
 
         .pricing-cat i { font-size: 0.72rem; opacity: 0.8; }
@@ -1623,6 +2192,17 @@
         .delay-4 { transition-delay: 0.4s; }
 
         /* ── RESPONSIVE ── */
+        @media (max-width: 1180px) {
+            .store-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 1100px) {
+            .main-nav { display: none; }
+            .header-cta { display: none; }
+            .hamburger { display: flex; }
+            .brand-divider, .brand-tagline { display: none; }
+        }
+
         @media (max-width: 1024px) {
             .hero-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
             .hero { padding: 160px 0 80px; min-height: auto; }
@@ -1631,10 +2211,12 @@
             .process-grid { grid-template-columns: repeat(2, 1fr); }
             .footer-top { grid-template-columns: repeat(2, 1fr); }
             .contact-grid { grid-template-columns: 1fr; }
-            .main-nav { display: none; }
-            .header-cta { display: none; }
-            .hamburger { display: flex; }
-            .brand-divider, .brand-tagline { display: none; }
+            .about-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+            .about-visual { max-width: 560px; }
+        }
+
+        @media (max-width: 860px) {
+            .store-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 768px) {
@@ -1656,6 +2238,28 @@
             .p-acc-head { padding: 14px 16px; gap: 10px; }
             .p-acc-title { font-size: 0.88rem; }
             .p-acc-icon { width: 34px; height: 34px; font-size: 0.8rem; }
+            .about-quote { padding: 20px 20px 20px 48px; font-size: 0.95rem; }
+            .about-quote::before { left: 14px; top: 8px; font-size: 2.6rem; }
+            .bench-card { padding: var(--space-md); }
+        }
+
+        @media (max-width: 560px) {
+            .store-grid { grid-template-columns: 1fr; }
+            .store-cat { padding: 8px 12px; font-size: 0.7rem; }
+            .cart-bar {
+                left: 12px;
+                right: 12px;
+                bottom: 12px;
+                transform: translateY(170%);
+                padding: 10px 12px;
+                border-radius: var(--radius-md);
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 10px;
+            }
+            .cart-bar.open { transform: translateY(0); }
+            .cart-order { padding: 9px 16px; font-size: 0.72rem; }
+            .cart-info { font-size: 0.75rem; }
         }
 
         @media (max-width: 480px) {
@@ -1676,8 +2280,10 @@
 
     <!-- MOBILE PANEL -->
     <div class="mobile-panel" id="mobilePanel">
+        <a href="#about"><i class="fas fa-user-gear"></i> About the Technician</a>
         <a href="#services"><i class="fas fa-tools"></i> Services</a>
-        <a href="#pricing"><i class="fas fa-tags"></i> Pricing</a>
+        <a href="#store"><i class="fas fa-store"></i> Accessories Store</a>
+        <a href="#pricing"><i class="fas fa-tags"></i> Repair Pricing</a>
         <a href="#process"><i class="fas fa-route"></i> Our Process</a>
         <a href="#why-us"><i class="fas fa-shield-halved"></i> Why Choose Us</a>
         <a href="#faq"><i class="fas fa-circle-question"></i> FAQs</a>
@@ -1694,10 +2300,11 @@
                 <span class="brand-tagline">Lalitpur · Kathmandu Valley<br>Repair Specialists</span>
             </a>
             <nav class="main-nav">
+                <a href="#about">About</a>
                 <a href="#services">Services</a>
+                <a href="#store">Store</a>
                 <a href="#pricing">Pricing</a>
                 <a href="#process">Process</a>
-                <a href="#why-us">Why Us</a>
                 <a href="#faq">FAQs</a>
                 <a href="#contact">Contact</a>
             </nav>
@@ -1807,6 +2414,95 @@
         </div>
     </div>
 
+    <!-- WHO YOU'RE DEALING WITH -->
+    <section class="about section-pad" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content reveal">
+                    <span class="eyebrow">Who You're Dealing With</span>
+                    <h2>Real technician. Real bench. <em>Real work.</em></h2>
+                    <p class="about-lead">
+                        SujitTech isn't a call centre or a franchise. Every device that comes through the door is diagnosed and repaired by the same person who answers your call — with the same microscope, hot-air station and soldering setup used for chip-level work.
+                    </p>
+                    <blockquote class="about-quote">
+                        The first shop said the board was dead. The second one said the same. That's usually the point where it ends up on my bench.
+                    </blockquote>
+                    <ul class="about-points">
+                        <li class="about-point">
+                            <i class="fas fa-circle-check"></i>
+                            <span>Trained in normal, advanced and chip-level repair — not just part-swapping.</span>
+                        </li>
+                        <li class="about-point">
+                            <i class="fas fa-circle-check"></i>
+                            <span>Every device photographed and logged on arrival, so there are no disputes later.</span>
+                        </li>
+                        <li class="about-point">
+                            <i class="fas fa-circle-check"></i>
+                            <span>Written quote before any work starts — no surprise charges at pickup.</span>
+                        </li>
+                        <li class="about-point">
+                            <i class="fas fa-circle-check"></i>
+                            <span>Your files stay untouched unless you explicitly ask us to recover them.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="about-visual reveal delay-2">
+                    <div class="bench-card">
+                        <div class="bench-title">On the bench</div>
+                        <div class="bench-list">
+                            <div class="bench-item">
+                                <i class="fas fa-microscope"></i>
+                                <div>
+                                    <strong>Stereo microscope</strong>
+                                    <span>Board-level inspection and micro-soldering</span>
+                                </div>
+                            </div>
+                            <div class="bench-item">
+                                <i class="fas fa-fire"></i>
+                                <div>
+                                    <strong>Hot-air rework station</strong>
+                                    <span>BGA, MOSFET and IC replacement</span>
+                                </div>
+                            </div>
+                            <div class="bench-item">
+                                <i class="fas fa-screwdriver-wrench"></i>
+                                <div>
+                                    <strong>Temperature-controlled iron</strong>
+                                    <span>Precision joints — no cold soldering</span>
+                                </div>
+                            </div>
+                            <div class="bench-item">
+                                <i class="fas fa-bolt"></i>
+                                <div>
+                                    <strong>Bench power supply</strong>
+                                    <span>Short-circuit and power-rail tracing</span>
+                                </div>
+                            </div>
+                            <div class="bench-item">
+                                <i class="fas fa-microchip"></i>
+                                <div>
+                                    <strong>BIOS programmer</strong>
+                                    <span>Firmware flash and recovery</span>
+                                </div>
+                            </div>
+                            <div class="bench-item">
+                                <i class="fas fa-camera"></i>
+                                <div>
+                                    <strong>Photo log</strong>
+                                    <span>Every device documented on arrival</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bench-foot">
+                            <i class="fas fa-shield-halved"></i>
+                            <span>7-day warranty on every repair · Written quote before work starts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- SERVICES -->
     <section class="services section-pad" id="services">
         <div class="container">
@@ -1868,6 +2564,66 @@
         </div>
     </section>
 
+    <!-- STORE / MARKETPLACE -->
+    <section class="store section-pad" id="store">
+        <div class="container">
+            <div class="section-header center reveal">
+                <span class="eyebrow">SujitTech Store</span>
+                <h2>IT Accessories, <em>Ready to Go</em></h2>
+                <p>SSDs, RAM, chargers, keyboards, networking gear and more — genuine parts at honest Kathmandu Valley prices. Add what you need and send your order straight to our WhatsApp.</p>
+            </div>
+
+            <div class="store-controls reveal delay-1">
+                <div class="store-cats" id="storeCats">
+                    <button class="store-cat active" data-cat="all"><i class="fas fa-layer-group"></i> All</button>
+                    <button class="store-cat" data-cat="storage"><i class="fas fa-hard-drive"></i> Storage</button>
+                    <button class="store-cat" data-cat="memory"><i class="fas fa-memory"></i> Memory</button>
+                    <button class="store-cat" data-cat="power"><i class="fas fa-plug"></i> Power</button>
+                    <button class="store-cat" data-cat="display"><i class="fas fa-display"></i> Display</button>
+                    <button class="store-cat" data-cat="input"><i class="fas fa-keyboard"></i> Input</button>
+                    <button class="store-cat" data-cat="network"><i class="fas fa-wifi"></i> Network &amp; CCTV</button>
+                    <button class="store-cat" data-cat="printing"><i class="fas fa-print"></i> Printing</button>
+                    <button class="store-cat" data-cat="accessory"><i class="fas fa-plug-circle-bolt"></i> Accessories</button>
+                </div>
+                <div class="store-search-wrap">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="store-search" id="storeSearch" placeholder="Search products..." />
+                </div>
+            </div>
+
+            <div class="store-grid reveal delay-2" id="storeGrid"></div>
+
+            <div class="store-empty" id="storeEmpty" style="display:none;">
+                <i class="fas fa-box-open" style="font-size:1.4rem; margin-bottom:10px; display:block; opacity:0.5;"></i>
+                No products in this category yet.
+            </div>
+
+            <div class="store-note">
+                <i class="fas fa-circle-info"></i>
+                <span>All prices are in Nepalese Rupees (NPR) and include a 7-day replacement warranty on manufacturing defects. Free fitting when the part is installed during a repair. Delivery available across Kathmandu Valley — pickup, Bhaktapur, Kirtipur and beyond.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CART BAR -->
+    <div class="cart-bar" id="cartBar">
+        <div class="cart-info">
+            <i class="fas fa-shopping-bag"></i>
+            <span id="cartCount">0 items</span>
+            <span class="cart-sep"></span>
+            <strong id="cartTotal">NPR 0</strong>
+        </div>
+        <div class="cart-actions">
+            <button class="cart-clear" id="cartClear" aria-label="Clear cart">
+                <i class="fas fa-xmark"></i>
+            </button>
+            <a href="#" class="cart-order" id="cartOrder" target="_blank" rel="noopener">
+                Order on WhatsApp
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </div>
+
     <!-- PRICING (COMPACT ACCORDION) -->
     <section class="pricing section-pad" id="pricing">
         <div class="container">
@@ -1877,7 +2633,6 @@
                 <p>Kathmandu Valley market reference rates. Final quote confirmed in writing after diagnosis.</p>
             </div>
 
-            <!-- Controls: Category pills + search -->
             <div class="pricing-controls reveal delay-1">
                 <div class="pricing-cats" id="pricingCats">
                     <button class="pricing-cat active" data-category="all"><i class="fas fa-layer-group"></i> All</button>
@@ -1894,7 +2649,6 @@
                 </div>
             </div>
 
-            <!-- Accordion -->
             <div class="pricing-accordion reveal delay-2" id="pricingAccordion">
 
                 <!-- LAPTOP -->
@@ -2229,6 +2983,15 @@
                         <p>Yes. We offer Basic AMC (scheduled computer maintenance), Standard AMC (maintenance + troubleshooting), and Premium AMC (priority support + maintenance + onsite visits). We create a written agreement defining the number of computers, service frequency, response time, exclusions, spare-part charges and payment terms.</p>
                     </div>
                 </div>
+                <div class="faq-item reveal delay-2">
+                    <div class="faq-question">
+                        Do you sell IT accessories and spare parts?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes. Our store stocks genuine SSDs, RAM, laptop chargers, batteries, screens, keyboards, routers, CCTV equipment, printer consumables and more. Add what you need to your order and send it to us on WhatsApp — we'll confirm stock, price and delivery. Parts installed during a repair are fitted free of charge.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -2379,11 +3142,12 @@
                 <div class="footer-col">
                     <h4>Company</h4>
                     <ul>
+                        <li><a href="#about">About the Technician</a></li>
+                        <li><a href="#store">Accessories Store</a></li>
                         <li><a href="#why-us">Why Choose Us</a></li>
                         <li><a href="#process">Our Process</a></li>
                         <li><a href="#faq">FAQs</a></li>
                         <li><a href="#contact">Contact</a></li>
-                        <li><a href="#location">Location</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -2447,28 +3211,6 @@
                 });
             });
 
-            // ── FAQ ACCORDION ──
-            document.querySelectorAll('.faq-item').forEach(item => {
-                const question = item.querySelector('.faq-question');
-                const answer = item.querySelector('.faq-answer');
-                const icon = question.querySelector('i');
-
-                question.addEventListener('click', function() {
-                    const isOpen = answer.style.maxHeight && answer.style.maxHeight !== '0px';
-
-                    document.querySelectorAll('.faq-item').forEach(other => {
-                        other.querySelector('.faq-answer').style.maxHeight = '0px';
-                        const otherIcon = other.querySelector('.faq-question i');
-                        if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
-                    });
-
-                    if (!isOpen) {
-                        answer.style.maxHeight = answer.scrollHeight + 'px';
-                        if (icon) icon.style.transform = 'rotate(180deg)';
-                    }
-                });
-            });
-
             // ── SCROLL REVEAL ──
             const revealElements = document.querySelectorAll('.reveal');
             const observer = new IntersectionObserver((entries) => {
@@ -2507,6 +3249,28 @@
                 });
             });
 
+            // ── FAQ ACCORDION ──
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                const icon = question.querySelector('i');
+
+                question.addEventListener('click', function() {
+                    const isOpen = answer.style.maxHeight && answer.style.maxHeight !== '0px';
+
+                    document.querySelectorAll('.faq-item').forEach(other => {
+                        other.querySelector('.faq-answer').style.maxHeight = '0px';
+                        const otherIcon = other.querySelector('.faq-question i');
+                        if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+                    });
+
+                    if (!isOpen) {
+                        answer.style.maxHeight = answer.scrollHeight + 'px';
+                        if (icon) icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+
             // ── PRICING ACCORDION + CATEGORIES + SEARCH ──
             const accItems = document.querySelectorAll('.p-acc-item');
             const catButtons = document.querySelectorAll('.pricing-cat');
@@ -2515,7 +3279,6 @@
             let activeCategory = 'all';
             let searchQuery = '';
 
-            // Open first item by default
             function openItem(item) {
                 const body = item.querySelector('.p-acc-body');
                 const inner = body.querySelector('.p-acc-inner');
@@ -2530,11 +3293,8 @@
             }
 
             function toggleItem(item) {
-                if (item.classList.contains('open')) {
-                    closeItem(item);
-                } else {
-                    openItem(item);
-                }
+                if (item.classList.contains('open')) closeItem(item);
+                else openItem(item);
             }
 
             accItems.forEach(item => {
@@ -2542,10 +3302,8 @@
                 head.addEventListener('click', () => toggleItem(item));
             });
 
-            // Open first item initially
             if (accItems.length) openItem(accItems[0]);
 
-            // Filtering
             function filterPricing() {
                 let visibleItems = 0;
 
@@ -2553,7 +3311,6 @@
                     const category = item.getAttribute('data-category');
                     const matchesCategory = activeCategory === 'all' || category === activeCategory;
 
-                    // Search inside rows
                     const rows = item.querySelectorAll('.p-row');
                     let visibleRows = 0;
 
@@ -2567,22 +3324,17 @@
                     const itemMatch = matchesCategory && (searchQuery === '' || visibleRows > 0);
                     item.style.display = itemMatch ? '' : 'none';
 
-                    // Update count
                     const countEl = item.querySelector('.p-acc-count');
                     if (countEl) countEl.textContent = visibleRows + ' item' + (visibleRows === 1 ? '' : 's');
 
                     if (itemMatch) {
                         visibleItems++;
-                        // If search active, open matching items automatically
-                        if (searchQuery !== '' && visibleRows > 0) {
-                            openItem(item);
-                        }
+                        if (searchQuery !== '' && visibleRows > 0) openItem(item);
                     }
                 });
 
                 emptyState.style.display = visibleItems === 0 ? 'block' : 'none';
 
-                // Recalculate max-height for open items after filter
                 accItems.forEach(item => {
                     if (item.classList.contains('open') && item.style.display !== 'none') {
                         const body = item.querySelector('.p-acc-body');
@@ -2606,7 +3358,6 @@
                 filterPricing();
             });
 
-            // Handle window resize for accordion heights
             window.addEventListener('resize', function() {
                 accItems.forEach(item => {
                     if (item.classList.contains('open') && item.style.display !== 'none') {
@@ -2645,10 +3396,7 @@
 
                 fetch('https://api.web3forms.com/submit', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                     body: json
                 })
                 .then(async (response) => {
@@ -2662,7 +3410,7 @@
                         formMessage.textContent = data.message || 'Something went wrong. Please try again or call us directly.';
                     }
                 })
-                .catch(error => {
+                .catch(() => {
                     formMessage.className = 'form-message error';
                     formMessage.textContent = 'Network error. Please check your connection or call us directly.';
                 })
@@ -2671,6 +3419,193 @@
                     submitBtn.disabled = false;
                 });
             });
+
+            // ═════════════════════════════════════════════════════════════
+            //  STORE / MARKETPLACE
+            //  ─────────────────────────────────────────────────────────
+            //  HOW TO ADD PRODUCTS (works locally AND on GitHub):
+            //
+            //  1. Put your photo in a folder called "products" next to this
+            //     index.html file. Example:  products/dell processor fan.jpg
+            //
+            //  2. Copy the product block below, paste it inside the [ ]
+            //     brackets, and edit the values:
+            //
+            //  {
+            //      name: 'Your Product Name',
+            //      spec: 'Short spec — capacity, speed, warranty',
+            //      price: 'NPR 1000',
+            //      category: 'storage',
+            //      badge: 'Best seller',     // optional, delete if not needed
+            //      photo: 'products/dell processor fan.jpg'
+            //  },
+            //
+            //  3. Save. Refresh. The product shows on the site.
+            //
+            //  Categories: storage | memory | power | display | input
+            //              network | printing | accessory
+            //
+            //  If a photo is missing, a clean "Photo not found" placeholder
+            //  shows automatically — the card and Add button still work.
+            // ═════════════════════════════════════════════════════════════
+            const products = [
+                {
+                    name: 'Dell Laptop CPU Cooling Fan – High Quality',
+                    spec: 'Compatible: Dell 3590, E3590, 15-3593, 3580, 3581, 17-3780, 5593 | Black | High Quality | 1× Cooling Fan',
+                    price: 'NPR 1000',
+                    category: 'accessory',
+                    badge: 'Best seller',
+                    photo: 'Dell Laptop CPU Cooling Fan – High Quality.jpg'
+                },
+            ];
+
+            const storeGrid = document.getElementById('storeGrid');
+            const storeEmpty = document.getElementById('storeEmpty');
+            const storeCats = document.getElementById('storeCats');
+            const storeSearch = document.getElementById('storeSearch');
+            const cartBar = document.getElementById('cartBar');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+            const cartOrder = document.getElementById('cartOrder');
+            const cartClear = document.getElementById('cartClear');
+
+            const WHATSAPP_NUMBER = '9779816004622';
+            let activeStoreCat = 'all';
+            let storeQuery = '';
+            const cart = [];
+
+            // Helpful console log so you can debug photo paths locally
+            if (products.length && products[0].photo) {
+                const resolved = new URL(products[0].photo, location.href).href;
+                console.log('[SujitTech] First product photo resolves to:', resolved);
+            }
+
+            function parsePrice(priceStr) {
+                const digits = String(priceStr).replace(/[^0-9]/g, '');
+                return parseInt(digits, 10) || 0;
+            }
+
+            function formatNPR(n) {
+                return 'NPR ' + n.toLocaleString('en-IN');
+            }
+
+            function renderProducts() {
+                const filtered = products.filter(p => {
+                    const catMatch = activeStoreCat === 'all' || p.category === activeStoreCat;
+                    const q = storeQuery;
+                    const searchMatch = q === '' ||
+                        (p.name + ' ' + p.spec + ' ' + (p.badge || '')).toLowerCase().includes(q);
+                    return catMatch && searchMatch;
+                });
+
+                storeGrid.innerHTML = '';
+
+                if (!filtered.length) {
+                    storeEmpty.style.display = 'block';
+                    return;
+                }
+                storeEmpty.style.display = 'none';
+
+                filtered.forEach((p, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.style.animationDelay = (i * 0.04) + 's';
+
+                    const photoHtml = p.photo
+                        ? `<img src="${p.photo}" alt="${p.name}" loading="lazy"
+                               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                           <div class="photo-placeholder" style="display:none;">
+                               <i class="fas fa-image"></i>Photo not found
+                           </div>`
+                        : `<div class="photo-placeholder"><i class="fas fa-image"></i>Add photo</div>`;
+
+                    const badgeHtml = p.badge ? `<span class="product-badge">${p.badge}</span>` : '';
+
+                    card.innerHTML = `
+                        <div class="product-photo">
+                            ${photoHtml}
+                            ${badgeHtml}
+                        </div>
+                        <div class="product-body">
+                            <div class="product-name">${p.name}</div>
+                            <div class="product-spec">${p.spec}</div>
+                            <div class="product-foot">
+                                <span class="product-price">${p.price}</span>
+                                <button class="product-add" data-index="${products.indexOf(p)}">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    storeGrid.appendChild(card);
+                });
+
+                storeGrid.querySelectorAll('.product-add').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const idx = parseInt(this.dataset.index, 10);
+                        addToCart(idx, this);
+                    });
+                });
+            }
+
+            function addToCart(idx, btn) {
+                const product = products[idx];
+                if (!product) return;
+                const existing = cart.find(c => c.name === product.name);
+                if (existing) existing.qty += 1;
+                else cart.push({ name: product.name, price: product.price, qty: 1 });
+
+                if (btn) {
+                    btn.classList.add('added');
+                    btn.innerHTML = '<i class="fas fa-check"></i> Added';
+                    setTimeout(() => {
+                        btn.classList.remove('added');
+                        btn.innerHTML = '<i class="fas fa-plus"></i> Add';
+                    }, 1200);
+                }
+
+                updateCart();
+            }
+
+            function updateCart() {
+                const totalItems = cart.reduce((s, c) => s + c.qty, 0);
+                const totalPrice = cart.reduce((s, c) => s + parsePrice(c.price) * c.qty, 0);
+
+                cartCount.textContent = totalItems + ' item' + (totalItems === 1 ? '' : 's');
+                cartTotal.textContent = formatNPR(totalPrice);
+                cartBar.classList.toggle('open', totalItems > 0);
+
+                if (totalItems > 0) {
+                    const lines = cart.map(c => `• ${c.name} × ${c.qty} — ${c.price}`).join('\n');
+                    const msg = `Hello SujitTech, I'd like to order:\n\n${lines}\n\nTotal: ${formatNPR(totalPrice)}\n\nPlease confirm stock and delivery.`;
+                    cartOrder.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+                } else {
+                    cartOrder.href = '#';
+                }
+            }
+
+            cartClear.addEventListener('click', function() {
+                cart.length = 0;
+                updateCart();
+            });
+
+            storeCats.addEventListener('click', function(e) {
+                const btn = e.target.closest('.store-cat');
+                if (!btn) return;
+                storeCats.querySelectorAll('.store-cat').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeStoreCat = btn.dataset.cat;
+                renderProducts();
+            });
+
+            storeSearch.addEventListener('input', function() {
+                storeQuery = this.value.trim().toLowerCase();
+                renderProducts();
+            });
+
+            renderProducts();
+            updateCart();
+
         })();
     </script>
 </body>
